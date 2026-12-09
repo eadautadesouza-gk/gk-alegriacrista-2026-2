@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin · Hinário</title>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.adm{padding-block:22px 60px}
+.adm h1{font-size:30px;margin-bottom:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+label.f{display:block;font-weight:600;font-size:14px;margin-top:14px}
+label.f small{font-weight:400;color:var(--muted)}
+.f input,.f textarea,.f select{display:block;width:100%;margin-top:6px;font:16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.f textarea{font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.45;min-height:420px;white-space:pre;tab-size:4}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--violet);color:#fff;border-color:transparent}
+.btn.sun{background:var(--sun);color:#1f2937;border-color:var(--sun)}
+.btn.dan{color:#c62828}
+.btn:disabled{opacity:.5;cursor:default}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.tabs{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.tabs button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.alist{list-style:none;padding:0;margin:12px 0 0}
+.alist li{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line)}
+.alist .n{font:20px Marcellus,Georgia,serif;text-align:right;color:var(--chord)}
+.alist .t{font-weight:600}
+.alist .a{font-size:13px;color:var(--muted)}
+.alist .b{display:flex;gap:4px}
+.alist .b button{min-width:40px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.msg{padding:10px 14px;border-radius:10px;margin-top:14px;font-size:14px}
+.msg.ok{background:light-dark(#e6f6ec,#15382a)}.msg.err{background:light-dark(#fdecec,#4a1c1c)}.msg.info{background:var(--card);border-left:4px solid var(--sun)}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.ed{grid-template-columns:minmax(0,1fr)}}
+.prev{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;max-height:620px;overflow:auto;margin-top:6px}
+.prev .body{margin:0}
+.pill{font-size:12px;padding:3px 8px;border-radius:999px;background:var(--sun);color:#1f2937;font-weight:700}
+ol.help{padding-left:20px;font-size:14px}
+ol.help li{margin:4px 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="brand" href="./"><img src="assets/img/logo-branca.svg" alt="Allan Kardec - Centro Espírita Online" width="184" height="32"><span class="txt"><b>Admin do Hinário</b><small>Adicionar e editar músicas</small></span></a>
+  <a class="spot" href="./" style="background:var(--sun);color:#1f2937">Ver site</a>
+</div></header>
+
+<main class="wrap adm">
+  <!-- Acesso -->
+  <section id="login" hidden>
+    <h1 style="font-size:32px">Entrar no admin</h1>
+    <p class="muted">O admin salva as músicas direto no repositório do site no GitHub. Cole abaixo uma chave de acesso do GitHub. Ela fica guardada só neste navegador.</p>
+    <div class="card">
+      <label class="f">Chave de acesso do GitHub (token)
+        <input id="tok" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+      <div class="row">
+        <label class="f">Usuário ou organização <input id="own" autocomplete="off"></label>
+        <label class="f">Repositório <input id="rep" autocomplete="off"></label>
+      </div>
+      <div class="acts"><button id="enter" class="btn pri" type="button">Entrar</button></div>
+      <div id="lmsg"></div>
+    </div>
+    <details class="card">
+      <summary><b>Como criar a chave (uma vez só)</b></summary>
+      <ol class="help">
+        <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> já logado no GitHub.</li>
+        <li>Dê um nome, como "Admin Hinário", e escolha a validade (por exemplo, 1 ano).</li>
+        <li>Em <b>Repository access</b>, escolha <b>Only select repositories</b> e marque o repositório do hinário.</li>
+        <li>Em <b>Permissions › Repository permissions › Contents</b>, escolha <b>Read and write</b>.</li>
+        <li>Clique em <b>Generate token</b>, copie e cole aqui.</li>
+      </ol>
+    </details>
+  </section>
+
+  <!-- Painel -->
+  <section id="panel" hidden>
+    <h1 style="font-size:32px">Músicas do hinário</h1>
+    <p class="muted" id="who"></p>
+    <div id="dirty" class="msg info" hidden>Você tem alterações que ainda não estão no site. <button id="publish" class="btn sun" type="button">Publicar no site</button> <button id="discard" class="btn" type="button">Descartar</button></div>
+    <div id="pmsg"></div>
+    <div class="tabs">
+      <button class="btn" type="button" data-tab="songs" aria-pressed="true">Músicas</button>
+      <button class="btn" type="button" data-tab="cfg" aria-pressed="false">Evento e Spotify</button>
+      <button class="btn" type="button" id="logout">Sair</button>
+    </div>
+
+    <div id="tab-songs">
+      <div class="acts">
+        <button id="add" class="btn pri" type="button">+ Nova música</button>
+        <label class="search" style="flex:1;min-height:44px;box-shadow:none;border:1px solid var(--line)"><input id="aq" type="search" placeholder="Buscar música"></label>
+      </div>
+      <ol id="alist" class="alist"></ol>
+    </div>
+
+    <div id="tab-cfg" hidden>
+      <div class="card">
+        <label class="f">Nome do evento <input id="cEvento"></label>
+        <label class="f">Subtítulo (embaixo do nome) <input id="cSub"></label>
+        <label class="f">Título da página inicial <input id="cTitulo"></label>
+        <label class="f">Texto de boas-vindas <input id="cIntro"></label>
+        <label class="f">Link da playlist do Spotify <small>(copie em Compartilhar › Copiar link da playlist)</small><input id="cSpot" placeholder="https://open.spotify.com/playlist/…"></label>
+        <label class="f">Rodapé <input id="cRodape"></label>
+        <div class="acts"><button id="cSave" class="btn pri" type="button">Guardar</button><span class="muted">Depois clique em "Publicar no site".</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editor -->
+  <section id="editor" hidden>
+    <div class="acts" style="margin-top:0"><button id="eBack" class="btn" type="button">‹ Voltar</button></div>
+    <h1 id="eHead">Nova música</h1>
+    <div class="card">
+      <div class="row">
+        <label class="f">Número <input id="eNum" type="number" min="1"></label>
+        <label class="f" style="grid-column:span 2">Título <input id="eTit"></label>
+      </div>
+      <div class="row">
+        <label class="f">Autor <input id="eAut"></label>
+        <label class="f">Categoria <input id="eCat" list="catlist" placeholder="Ex.: Animadas"></label>
+        <label class="f">Tom <small>(opcional)</small><input id="eTom" placeholder="Ex.: G"></label>
+      </div>
+      <datalist id="catlist"></datalist>
+      <label class="f">Link da música no Spotify <small>(opcional)</small><input id="eSpot" placeholder="https://open.spotify.com/track/…"></label>
+      <div class="ed">
+        <label class="f">Letra ou cifra
+          <small>Cole a cifra com os acordes na linha de cima da letra. O site tira os acordes sozinho no modo "Letra". Se não tiver cifra, cole só a letra.</small>
+          <textarea id="eTxt" spellcheck="false"></textarea></label>
+        <div class="f"><b>Prévia</b> <span id="eHas"></span>
+          <div class="seg" role="group" style="margin-top:6px"><button id="pL" type="button" aria-pressed="true">Letra</button><button id="pC" type="button" aria-pressed="false">Cifra</button></div>
+          <div class="prev"><pre id="ePrev" class="body"></pre></div></div>
+      </div>
+      <div class="acts">
+        <button id="eSave" class="btn pri" type="button">Guardar música</button>
+        <button id="eDel" class="btn dan" type="button">Excluir</button>
+        <span id="eConfirm" hidden>Excluir mesmo? <button id="eDelYes" class="btn dan" type="button">Sim, excluir</button> <button id="eDelNo" class="btn" type="button">Não</button></span>
+      </div>
+      <div id="emsg"></div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/chords.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>

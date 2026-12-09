@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hinário GK 2026</title>
+<meta name="description" content="Hinário do GK 2026: letras e cifras das músicas do evento, com a playlist no Spotify.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#"><img src="assets/img/logo-branca.svg" alt="Allan Kardec - Centro Espírita Online" width="184" height="32"><span class="txt"><b id="evName">Hinário GK 2026</b><small id="evSub">Letras e cifras</small></span></a>
+    <a id="spotBtn" class="spot" href="#" target="_blank" rel="noopener" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1ed760"/><path d="M6.5 9.5c3.8-1.1 7.9-.8 11 1M7 12.6c3.2-.9 6.6-.6 9.3.9M7.6 15.5c2.6-.7 5.2-.5 7.4.7" stroke="#000" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+      <span>Abrir no Spotify</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <!-- Índice -->
+  <section id="home" class="view">
+    <div class="hero">
+      <div class="wrap">
+        <h1>Cante junto com a gente</h1>
+        <p>Toque numa música para ver a letra. Quem toca violão pode trocar para a cifra.</p>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="q" type="search" placeholder="Buscar por nome, número ou trecho da letra" autocomplete="off">
+        </label>
+        <div id="cats" class="chips" role="tablist"></div>
+      </div>
+      <svg class="clouds" viewBox="0 0 1200 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><radialGradient id="cg" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9f1f1"/></radialGradient></defs><g fill="#9fdcdc" opacity=".55"><circle cx="-20" cy="80" r="42"/><circle cx="50" cy="82" r="58"/><circle cx="120" cy="71" r="40"/><circle cx="190" cy="87" r="41"/><circle cx="260" cy="81" r="56"/><circle cx="330" cy="71" r="54"/><circle cx="400" cy="76" r="39"/><circle cx="470" cy="72" r="51"/><circle cx="540" cy="83" r="40"/><circle cx="610" cy="77" r="40"/><circle cx="680" cy="87" r="51"/><circle cx="750" cy="71" r="56"/><circle cx="820" cy="73" r="45"/><circle cx="890" cy="90" r="58"/><circle cx="960" cy="88" r="39"/><circle cx="1030" cy="88" r="56"/><circle cx="1100" cy="82" r="39"/><circle cx="1170" cy="77" r="39"/></g><g fill="url(#cg)"><circle cx="15" cy="117" r="38"/><circle cx="77" cy="109" r="47"/><circle cx="139" cy="104" r="51"/><circle cx="201" cy="103" r="52"/><circle cx="263" cy="109" r="51"/><circle cx="325" cy="105" r="37"/><circle cx="387" cy="118" r="52"/><circle cx="449" cy="106" r="45"/><circle cx="511" cy="103" r="51"/><circle cx="573" cy="102" r="52"/><circle cx="635" cy="101" r="40"/><circle cx="697" cy="115" r="51"/><circle cx="759" cy="113" r="44"/><circle cx="821" cy="114" r="52"/><circle cx="883" cy="114" r="45"/><circle cx="945" cy="109" r="41"/><circle cx="1007" cy="105" r="41"/><circle cx="1069" cy="102" r="52"/><circle cx="1131" cy="109" r="50"/><circle cx="1193" cy="115" r="44"/></g><rect y="128" width="1200" height="12" fill="var(--bg)"/></svg>
+    </div>
+    <div class="wrap">
+      <p id="status" class="muted">Carregando músicas…</p>
+      <ol id="list" class="list"></ol>
+      <section id="playlist" class="playlist" hidden>
+        <h2>Playlist do evento</h2>
+        <div id="embed"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- Música -->
+  <section id="song" class="view" hidden>
+    <div class="bar">
+      <div class="wrap bar-in">
+        <a class="back" href="#">‹ Índice</a>
+        <div class="seg" role="group" aria-label="Modo de exibição">
+          <button id="mLetra" type="button" aria-pressed="true">Letra</button>
+          <button id="mCifra" type="button" aria-pressed="false">Cifra</button>
+        </div>
+        <div class="tools">
+          <span id="keyTools" class="grp" hidden>
+            <button id="tDown" type="button" aria-label="Baixar meio tom">♭</button>
+            <span id="tVal" class="val">Tom</span>
+            <button id="tUp" type="button" aria-label="Subir meio tom">♯</button>
+          </span>
+          <span class="grp">
+            <button id="fDown" type="button" aria-label="Diminuir letra">A−</button>
+            <button id="fUp" type="button" aria-label="Aumentar letra">A+</button>
+          </span>
+        </div>
+      </div>
+    </div>
+    <article class="wrap sheet">
+      <p id="sNum" class="num"></p>
+      <h1 id="sTitle"></h1>
+      <p id="sAuthor" class="muted"></p>
+      <p id="noChords" class="note" hidden>Esta música ainda não tem cifra cadastrada. Mostrando só a letra.</p>
+      <pre id="sBody" class="body"></pre>
+      <a id="sSpot" class="spot small" href="#" target="_blank" rel="noopener" hidden>Ouvir no Spotify</a>
+      <nav class="pn">
+        <a id="prev" href="#">‹ Anterior</a>
+        <a id="next" href="#">Próxima ›</a>
+      </nav>
+    </article>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap"><span id="foot">Hinário GK 2026</span></div></footer>
+
+<script src="assets/chords.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
