@@ -16,7 +16,7 @@ As músicas e as configurações ficam em `data/songs.js`. O site também abre d
 1. Abra `https://SEU-USUARIO.github.io/hinario-gk-2026/admin.html`.
 2. Crie a chave de acesso seguindo o passo a passo que aparece na própria página ("Como criar a chave"). Ela só precisa de acesso de **Contents: Read and write** a este repositório.
 3. Cole a chave e clique em **Entrar**. O usuário e o repositório já vêm preenchidos.
-4. Adicione, edite, reordene ou exclua músicas. Em "Evento e Spotify" você muda os textos e o link da playlist.
+4. Adicione, edite, reordene ou exclua músicas. Em "Textos e Spotify" você muda os textos e o link da playlist.
 5. Clique em **Publicar no site**. O site dos convidados atualiza em 1 a 2 minutos.
 
 A chave fica guardada só no navegador onde você entrou. Clique em **Sair** se estiver num computador emprestado.

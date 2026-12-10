@@ -36,7 +36,7 @@ window.HINARIO = {
    "categoria": "",
    "tom": "",
    "spotify": "",
-   "texto": "Tom:  D\n\n​[Intro] D  Bm  G  A\n​        D  Bm  G  A\n\n​D                 Em\n​Se disserem pra você\n​   A                  D            Bm\n​O céu ou inferno, depois de morrer?\n​                   Em  A\n​Isso não é bem assim\n​         G           D\n​Vou explicar ensinaram pra mim\n​Bm               Em    A           D    A/C# D\n​O purgatório é aqui, o planeta onde   nasci\n​                      Em          A                   D    A\n​Tantas vezes vou voltar e decidir  onde ficar do lado de lá\n​            D                         B4 B7\n​Do lado de lá tem sol, também tem lua\n​        Em   F#m      G            E/G#   A\n​Do lado lá,          a vida   continua\n​            D                                  B4 B7\n​É simples assim, saber se eu vou ser mais feliz\n​            Em  F#m     G                         E/G#   A   D\n​Depende de mim,            de tudo o que eu fizer agora aqui!\n\n​( D  Bm  G  A )\n​( D  Bm  G  A  D )\n\n​D                 Em\n​Se disserem pra você\n​   A                  D            Bm\n​O céu ou inferno, depois de morrer?\n​                   Em  A\n​Isso não é bem assim\n​         G           D\n​Vou explicar ensinaram pra mim\n​Bm               Em    A           D    A/C# D\n​O purgatório é aqui, o planeta onde   nasci\n​                      Em          A                   D    A\n​Tantas vezes vou voltar e decidir  onde ficar do lado de lá\n​            D                         B4 B7\n​Do lado de lá tem sol, também tem lua\n​        Em   F#m      G            E/G#   A\n​Do lado lá,          a vida   continua\n​            D                                  B4 B7\n​É simples assim, saber se eu vou ser mais feliz\n​            Em  F#m     G                         E/G#   A   D\n​Depende de mim,            de tudo o que eu fizer agora aqui!\n\n​( D  Bm  G  A )\n​( D  Bm  G  A  D )\n\n​            D                         B4 B7\n​Do lado de lá tem sol, também tem lua\n​        Em   F#m      G            E/G#   A\n​Do lado lá,          a vida   continua\n​            D                                  B4 B7\n​É simples assim, saber se eu vou ser mais feliz\n​            Em  F#m     G                         E/G#   A   D\n​Depende de mim,            de tudo o que eu fizer agora aqui!\n\n​D                    G\n​O céu está no coração!\n​   D        A         D\n​Nascer, morrer, renascer!"
+   "texto": "Letra em breve."
   },
   {
    "id": "gente-e-feita-pra-brilhar",
@@ -46,7 +46,7 @@ window.HINARIO = {
    "categoria": "",
    "tom": "",
    "spotify": "",
-   "texto": "Gente é feita pra brilhar\nIluminar tudo ao seu redor\nGente é feita pra sorrir\nE não para ferir\nGente é feita para amar\nGente é feita pra brilhar\nIluminar tudo ao seu redor\nGente é feita pra sorrir\nE não para ferir\nGente é feita para amar\nBrilhe a vossa luz\nNos ensinou Jesus\nHá tanto tempo atrás\nA felicidade\nTa na fraternidade\nTa no  bem que a gente faz\nVem, vem brilhar\nTodo mundo\nA Trabalhar\nSemeando o amor do Cristo\n\nEntre nós\nVem, vem brilhar\nTodo mundo\nA Trabalhar\nSemeando o amor do Cristo\nEntre nós\nGente é feita pra brilhar\nIluminar tudo ao seu redor\nGente é feita pra sorrir\nE não para ferir\nGente é feita para amar\nGente é feita para amar\n\nGente é feita para amar\n\nGente é feita para amar"
+   "texto": "Letra em breve."
   },
   {
    "id": "amigos-de-jesus",
