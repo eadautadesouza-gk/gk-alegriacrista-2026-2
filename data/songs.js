@@ -46,7 +46,7 @@ window.HINARIO = {
    "categoria": "",
    "tom": "",
    "spotify": "",
-   "texto": "Letra em breve."
+   "texto": "Gente é feita pra brilhar\nIluminar tudo ao seu redor\nGente é feita pra sorrir\nE não para ferir\nGente é feita para amar\n\nGente é feita pra brilhar\nIluminar tudo ao seu redor\nGente é feita pra sorrir\nE não para ferir\nGente é feita para amar\n\nBrilhe a vossa luz\nNos ensinou Jesus\nHá tanto tempo atrás\nA felicidade\nTa na fraternidade\nTa no  bem que a gente faz\n\nVem, vem brilhar\nTodo mundo\nA Trabalhar\nSemeando o amor do Cristo\nEntre nós\n\nVem, vem brilhar\nTodo mundo\nA Trabalhar\nSemeando o amor do Cristo\nEntre nós\n\nGente é feita pra brilhar\nIluminar tudo ao seu redor\nGente é feita pra sorrir\nE não para ferir\nGente é feita para amar\n\nGente é feita para brilhar\n\nGente é feita para amar\n\nGente é feita para brilhar"
   },
   {
    "id": "amigos-de-jesus",
